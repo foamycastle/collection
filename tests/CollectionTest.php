@@ -9,7 +9,7 @@
 
 namespace Foamycastle\Utilities\tests;
 
-use Foamycastle\Collection\Collection;
+use Foamycastle\Collection\TupleCollection;
 use Foamycastle\Collection\CollectionException;
 use Foamycastle\Collection\Comparator;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -37,7 +37,7 @@ class CollectionTest extends TestCase
     }
     public function testClear()
     {
-        $collection = new Collection(self::basicGoodDataProvider());
+        $collection = new TupleCollection(self::basicGoodDataProvider());
         $this->assertCount(3, $collection);
         $collection->clear();
         $this->assertCount(0, $collection);
@@ -46,16 +46,16 @@ class CollectionTest extends TestCase
     public function test__constructThrowWhenArrayIsNotAList()
     {
         $this->expectException(CollectionException::class);
-        $collection=new Collection(self::basicBadDataProvider());
+        $collection=new TupleCollection(self::basicBadDataProvider());
     }
     public function test__constructDiscardsNonTuples(){
-        $collection = new Collection(self::basicGoodDataProvider());
+        $collection = new TupleCollection(self::basicGoodDataProvider());
         $this->assertCount(3, $collection);
     }
 
     public function testToArray()
     {
-        $collection = new Collection(self::basicGoodDataProvider());
+        $collection = new TupleCollection(self::basicGoodDataProvider());
         $result = $collection->toArray();
         $this->assertIsArray($result);
         $this->assertCount(3, $result);
@@ -63,34 +63,34 @@ class CollectionTest extends TestCase
 
     public function testOffsetGet()
     {
-        $collection = new Collection(self::basicGoodDataProvider());
+        $collection = new TupleCollection(self::basicGoodDataProvider());
         $comparator = new Comparator($collection[0])->isTuple();
         $this->assertTrue($comparator);
     }
 
     public function testOffsetSetNormal()
     {
-        $collection = new Collection();
+        $collection = new TupleCollection();
         $collection[0] = ['first','first element'];
         $this->assertCount(1, $collection);
     }
 
     public function testOffsetSetThrowsWhenOffsetIsNotAnInt()
     {
-        $collection = new Collection();
+        $collection = new TupleCollection();
         $this->expectException(CollectionException::class);
         $collection['first'] = ['first','first element'];
     }
     public function testOffsetSetThrowsWhenOffsetIsNotATuple()
     {
-        $collection = new Collection();
+        $collection = new TupleCollection();
         $this->expectException(CollectionException::class);
         $collection[0] = ['not a'=>'tuple'];
     }
 
     public function testOffsetIsNegative()
     {
-        $collection = new Collection();
+        $collection = new TupleCollection();
         $this->assertIsArray($collection[-1]);
         $this->assertCount(2, $collection[-1]);
         [$null1, $null2] = $collection[-1];
@@ -102,7 +102,7 @@ class CollectionTest extends TestCase
 
     public function testUnsetNegativeOffset()
     {
-        $collection = new Collection();
+        $collection = new TupleCollection();
         $collection[0] = ['first','first element'];
         $this->expectException(CollectionException::class);
         unset($collection[-1]);
