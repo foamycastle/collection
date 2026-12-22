@@ -9,7 +9,6 @@
 
 namespace Foamycastle\Collection;
 
-use Foamycastle\Collection\AbstractCollection;
 use Generator;
 
 class TupleCollection extends AbstractCollection
