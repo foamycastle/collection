@@ -35,7 +35,7 @@ class TupleCollection extends AbstractCollection
      */
     public function clear(): CollectionInterface
     {
-        return new static([]);
+        return new self();
     }
 
     /**
