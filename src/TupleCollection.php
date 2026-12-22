@@ -155,5 +155,19 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    public function addUniqueByValue(mixed $key, mixed $value): CollectionInterface
+    {
+        //extract all values for search
+        $values = array_column($this->data, 1);
+
+        //test if the value is found
+        $foundElement = in_array($value, $values, true);
+
+        if($foundElement === false){
+            $this->add($key,$value);
+        }
+        return $this;
+    }
+
 
 }
