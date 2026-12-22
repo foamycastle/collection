@@ -12,7 +12,6 @@ namespace Foamycastle\Utilities\tests;
 use Foamycastle\Collection\TupleCollection;
 use Foamycastle\Collection\CollectionException;
 use Foamycastle\Collection\Comparator;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
