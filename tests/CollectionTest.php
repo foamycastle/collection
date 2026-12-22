@@ -165,4 +165,15 @@ class CollectionTest extends TestCase
         $this->assertCount(2, $collection);
     }
 
+    public function testTupleAddUniqueByValue()
+    {
+        $collection = new TupleCollection();
+        $collection->addUniqueByValue('first','first element');
+        $collection->addUniqueByValue('second','second element');
+        $collection->addUniqueByValue('third','third element');
+        $this->assertCount(3, $collection);
+        $collection->addUniqueByValue('third','third element');
+        $this->assertCount(3, $collection);
+    }
+
 }
