@@ -108,4 +108,13 @@ class TupleCollection extends AbstractCollection
         }
         unset($this->data[$offset]);
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function add(mixed $key, mixed $value): CollectionInterface
+    {
+        $this->data[] = [$key, $value];
+        return $this;
+    }
 }
