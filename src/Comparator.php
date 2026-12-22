@@ -78,4 +78,18 @@ final readonly class Comparator implements ComparatorInterface
         return count($this->test) == 2;
     }
 
+    public function matchType(): bool
+    {
+        return $this->debugTestType == $this->debugAgainstType;
+    }
+
+    public function matchTypeAndValue(): bool
+    {
+        return (
+            $this->debugTestType == $this->debugAgainstType
+            && $this->test == $this->against
+        );
+    }
+
+
 }

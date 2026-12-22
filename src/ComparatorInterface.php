@@ -34,4 +34,7 @@ interface ComparatorInterface
 
     public function isTuple(): bool;
 
+    public function matchType():bool;
+    public function matchTypeAndValue():bool;
+
 }

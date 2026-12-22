@@ -12,8 +12,8 @@ namespace Foamycastle\Utilities\tests;
 use Foamycastle\Collection\TupleCollection;
 use Foamycastle\Collection\CollectionException;
 use Foamycastle\Collection\Comparator;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 class CollectionTest extends TestCase
 {
@@ -39,7 +39,7 @@ class CollectionTest extends TestCase
     {
         $collection = new TupleCollection(self::basicGoodDataProvider());
         $this->assertCount(3, $collection);
-        $collection->clear();
+        $collection = $collection->clear();
         $this->assertCount(0, $collection);
     }
 
@@ -121,6 +121,28 @@ class CollectionTest extends TestCase
         $this->assertEquals('second', $secondKey);
         $this->assertEquals('first element', $firstValue);
         $this->assertEquals('second element', $secondValue);
+    }
+
+    public function testTupleAddUniqueStrings()
+    {
+        $collection = new TupleCollection();
+        $collection->addUnique('first','first element');
+        $collection->addUnique('second','second element');
+        $this->assertCount(2, $collection);
+        $collection->addUnique('first','second element');
+        $this->assertCount(2, $collection);
+    }
+
+    public function testTupleAddUniqueObjects()
+    {
+        $collection = new TupleCollection();
+        $newObj1 = new stdClass();
+        $newObj2 = new stdClass();
+        $collection->addUnique('first',$newObj1);
+        $collection->addUnique('second',$newObj2);
+        $collection->addUnique('third',$newObj2);
+        $collection->addUnique($newObj2,"object 2");
+        $this->assertCount(2, $collection);
     }
 
 
