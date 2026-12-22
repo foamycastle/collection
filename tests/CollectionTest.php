@@ -108,5 +108,20 @@ class CollectionTest extends TestCase
         unset($collection[-1]);
     }
 
+    public function testTupleAdd()
+    {
+        $collection = new TupleCollection();
+        $collection
+            ->add('first','first element')
+            ->add('second','second element');
+        [$firstKey, $firstValue] = $collection[0];
+        [$secondKey, $secondValue] = $collection[1];
+        $this->assertCount(2, $collection);
+        $this->assertEquals('first', $firstKey);
+        $this->assertEquals('second', $secondKey);
+        $this->assertEquals('first element', $firstValue);
+        $this->assertEquals('second element', $secondValue);
+    }
+
 
 }
