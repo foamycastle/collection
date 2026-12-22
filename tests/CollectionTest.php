@@ -14,6 +14,7 @@ use Foamycastle\Collection\CollectionException;
 use Foamycastle\Collection\Comparator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 class CollectionTest extends TestCase
 {
