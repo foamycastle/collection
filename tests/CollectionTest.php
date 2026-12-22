@@ -39,7 +39,7 @@ class CollectionTest extends TestCase
     {
         $collection = new TupleCollection(self::basicGoodDataProvider());
         $this->assertCount(3, $collection);
-        $collection->clear();
+        $collection = $collection->clear();
         $this->assertCount(0, $collection);
     }
 
