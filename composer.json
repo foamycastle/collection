@@ -1,0 +1,21 @@
+{
+  "name": "foamycastle/collection",
+  "description": "A collection object",
+  "license": ["MIT"],
+  "require": {
+    "php": "^8.4"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "13.5.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "Foamycastle\\Collection\\": "src"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Foamycastle\\Collection\\Tests\\": "tests"
+    }
+  }
+}
