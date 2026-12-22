@@ -27,4 +27,12 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
      * @return self
      */
     public function add(mixed $key, mixed $value):self;
+
+    /**
+     * Add an item to collection only if the key _AND_ value are unique. If the key _AND_ value are not unique, nothing is added.
+     * @param mixed $key
+     * @param mixed $value
+     * @return self
+     */
+    public function addUnique(mixed $key, mixed $value):self;
 }
