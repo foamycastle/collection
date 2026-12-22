@@ -138,4 +138,22 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    /**
+     * @inheritDoc
+     */
+    public function addUniqueByKey(mixed $key, mixed $value): CollectionInterface
+    {
+        //extract all keys for search
+        $keys = array_column($this->data, 0);
+
+        //test if the key is found
+        $foundElement = in_array($key, $keys, true);
+
+        if($foundElement === false){
+            $this->add($key,$value);
+        }
+        return $this;
+    }
+
+
 }
