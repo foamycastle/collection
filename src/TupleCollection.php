@@ -186,5 +186,17 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    public function removeAllByKey(mixed $key): CollectionInterface
+    {
+        $foundElements = array_filter($this->data,function($item) use ($key){
+            return $item[0] === $key;
+        });
+
+        foreach ($foundElements as $key=>$matchingElement) {
+            unset($this->data[$key]);
+        }
+
+        return $this;
+    }
 
 }

@@ -58,4 +58,6 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
      * @return self
      */
     public function removeFirstByKey(mixed $key):self;
+
+    public function removeAllByKey(mixed $key):self;
 }
