@@ -260,6 +260,19 @@ class TupleCollection extends AbstractCollection
     /**
      * @inheritDoc
      */
+    public function removeWhere(callable $callback): static
+    {
+        return new TupleCollection(
+            array_values(
+                array_filter($this->data,$callback, ARRAY_FILTER_USE_BOTH)
+            )
+        );
+    }
+
+
+    /**
+     * @inheritDoc
+     */
     public function findAllByKey(mixed $key): static
     {
         return new TupleCollection(
