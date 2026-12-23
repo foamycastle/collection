@@ -113,7 +113,7 @@ class TupleCollection extends AbstractCollection
     /**
      * @inheritDoc
      */
-    public function add(mixed $key, mixed $value): CollectionInterface
+    public function add(mixed $key, mixed $value=null): CollectionInterface
     {
         $this->data[] = [$key, $value];
         return $this;
@@ -122,7 +122,7 @@ class TupleCollection extends AbstractCollection
     /**
      * @inheritDoc
      */
-    public function addUnique(mixed $key, mixed $value): CollectionInterface
+    public function addUnique(mixed $key, mixed $value=null): CollectionInterface
     {
         //flatten the tuples into one long array to search
         $elements = array_merge(
@@ -142,7 +142,7 @@ class TupleCollection extends AbstractCollection
     /**
      * @inheritDoc
      */
-    public function addUniqueByKey(mixed $key, mixed $value): CollectionInterface
+    public function addUniqueByKey(mixed $key, mixed $value=null): CollectionInterface
     {
         //extract all keys for search
         $keys = array_column($this->data, 0);
@@ -156,7 +156,7 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
-    public function addUniqueByValue(mixed $key, mixed $value): CollectionInterface
+    public function addUniqueByValue(mixed $key, mixed $value=null): CollectionInterface
     {
         //extract all values for search
         $values = array_column($this->data, 1);
