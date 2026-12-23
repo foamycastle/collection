@@ -176,7 +176,7 @@ class CollectionTest extends TestCase
         $this->assertCount(3, $collection);
     }
 
-    public function testTupleRemoveByKey()
+    public function testTupleRemoveFirstByKey()
     {
         $collection = new TupleCollection();
         $collection->add('first','first element');
