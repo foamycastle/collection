@@ -81,6 +81,15 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
     public function removeAllByValue(mixed $value):self;
 
     /**
+     * Remove items in a collection from the result of a callback
+     * @param callable $callback The callable takes two arguments: the first argument is
+     * the value of the internal array and the second being the corresponding key. The callback
+     * must return a bool of `true` when removable _is_ desired and `false` when remove _is not_ desired.
+     * @return self
+     */
+    public function removeWhere(callable $callback): static;
+
+    /**
      * Find all items whose key matches that of the given key
      * @param mixed $key
      * @return $this
@@ -110,7 +119,9 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
 
     /**
      * Find items in a collection by the result of a callable
-     * @param callable $callback The callable takes two arguments: the first argument is the value of the internal array and the second being the corresponding key.
+     * @param callable $callback The callable takes two arguments: the first argument is the value
+     * of the internal array and the second being the corresponding key. The callback must return a
+     * bool of true when a match is found and false when a negative match is found.
      * @return $this
      */
     public function findWhere(callable $callback):static;

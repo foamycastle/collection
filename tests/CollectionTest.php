@@ -253,6 +253,19 @@ class CollectionTest extends TestCase
         $collection->removeAllByValue('third element');
         $this->assertCount(2, $collection);
     }
+
+    public function testTupleRemoveWhere()
+    {
+        $collection = new TupleCollection();
+        $collection->add('first','first element');
+        $collection->add('second','second element');
+        $collection->add('third','third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+        $collection->removeWhere(fn($value,$key)=>str_contains($value,'third'));
+        $this->assertCount(3, $collection);
+        $this->assertEquals([null,null], $collection[2]);
+    }
     public function testTupleFindOneByValue()
     {
         $collection = new TupleCollection();

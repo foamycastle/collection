@@ -260,6 +260,20 @@ class TupleCollection extends AbstractCollection
     /**
      * @inheritDoc
      */
+    public function removeWhere(callable $callback): static
+    {
+        foreach ($this->data as $key=>$item) {
+            $result = $callback($item[1],$item[0]);
+            if($result !== true) continue;
+            unset($this->data[$key]);
+        }
+        return $this;
+    }
+
+
+    /**
+     * @inheritDoc
+     */
     public function findAllByKey(mixed $key): static
     {
         return new TupleCollection(
