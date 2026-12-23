@@ -294,4 +294,20 @@ class CollectionTest extends TestCase
         $result = $collection->findAllByKey('fourth');
         $this->assertCount(1, $result);
     }
+    public function testTupleFindWhere()
+    {
+        $collection = new TupleCollection();
+        $collection->add(1,'first element');
+        $collection->add('second','second element');
+        $collection->add(3,'third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+        $result = $collection->findWhere($this->findWhereCallable(...));
+        $this->assertCount(2, $result);
+    }
+
+    private function findWhereCallable(mixed $value, mixed $key):bool
+    {
+        return is_int($key) && is_int($value[0]) && is_string($value[1]);
+    }
 }
