@@ -75,6 +75,15 @@ class CollectionTest extends TestCase
         $this->assertCount(1, $collection);
     }
 
+    public function testOffsetSetNullOffset()
+    {
+        $collection = new TupleCollection();
+        $collection->add('first','first element');
+        $this->assertCount(1, $collection);
+        $collection[] = ['second','second element'];
+        $this->assertCount(2, $collection);
+    }
+
     public function testOffsetSetThrowsWhenOffsetIsNotAnInt()
     {
         $collection = new TupleCollection();

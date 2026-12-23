@@ -96,6 +96,11 @@ class TupleCollection extends AbstractCollection
         if(!$this->comparator->isTuple()){
             throw new CollectionException('value must be a tuple');
         }
+        if($offset===null)
+        {
+            $this->data[] = $value;
+            return;
+        }
         if(!is_int($offset) || $offset < 0){
             throw new CollectionException('offset must be a positive integer');
         }
