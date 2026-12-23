@@ -124,8 +124,9 @@ class TupleCollection extends AbstractCollection
      */
     public function add(mixed $key, mixed $value=null): CollectionInterface
     {
-        if(is_array($key) && array_is_list($key) && count($key) == 2 && $value===null){
-            $this->data[] = $key;
+        $comparator = new Comparator($key,null);
+        if($comparator->isTuple() && $value===null){
+            $this->data[]=$key;
             return $this;
         }
         $this->data[] = [$key, $value];
@@ -138,7 +139,8 @@ class TupleCollection extends AbstractCollection
     public function addUnique(mixed $key, mixed $value=null): CollectionInterface
     {
         //check for tuples in the first argument. if so, break the tuple down into `<key, value>`
-        if(is_array($key) && array_is_list($key) && count($key) == 2 && $value===null){
+        $comparator = new Comparator($key,null);
+        if($comparator->isTuple() && $value===null){
             [$key, $value] = $key;
         }
         //flatten the tuples into one long array to search
@@ -151,7 +153,7 @@ class TupleCollection extends AbstractCollection
             in_array($key, $valueElements, true) || in_array($value, $keyElements, true);
 
         if($foundElement === false){
-            $this->add($key,$value);
+            $this->data[]=[$key, $value];
         }
         return $this;
     }
@@ -162,7 +164,8 @@ class TupleCollection extends AbstractCollection
     public function addUniqueByKey(mixed $key, mixed $value=null): CollectionInterface
     {
         //check for tuples in the first argument. if so, break the tuple down into `<key, value>`
-        if(is_array($key) && array_is_list($key) && count($key) == 2 && $value===null){
+        $comparator = new Comparator($key,null);
+        if($comparator->isTuple() == 2 && $value===null){
             [$key, $value] = $key;
         }
 
@@ -173,7 +176,7 @@ class TupleCollection extends AbstractCollection
         $foundElement = in_array($key, $keys, true);
 
         if($foundElement === false){
-            $this->add($key,$value);
+            $this->data[]=[$key, $value];
         }
         return $this;
     }
@@ -181,7 +184,8 @@ class TupleCollection extends AbstractCollection
     public function addUniqueByValue(mixed $key, mixed $value=null): CollectionInterface
     {
         //check for tuples in the first argument. if so, break the tuple down into `<key, value>`
-        if(is_array($key) && array_is_list($key) && count($key) == 2 && $value===null){
+        $comparator = new Comparator($key,null);
+        if($comparator->isTuple() && $value===null){
             [$key, $value] = $key;
         }
 
@@ -192,7 +196,7 @@ class TupleCollection extends AbstractCollection
         $foundElement = in_array($value, $values, true);
 
         if($foundElement === false){
-            $this->add($key,$value);
+            $this->data[]=[$key, $value];
         }
         return $this;
     }
