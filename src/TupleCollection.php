@@ -198,14 +198,12 @@ class TupleCollection extends AbstractCollection
      */
     public function removeFirstByKey(mixed $key): CollectionInterface
     {
-        //extract all keys for search
-        $keys = array_column($this->data, 0);
-        //search for the given key in the array
-        $foundElement = array_search($key, $keys, true);
-
-        if($foundElement === false) return $this;
-
-        unset($this->data[$foundElement]);
+        $foundElements = array_filter($this->data,function($item) use ($key){
+            return $item[0] === $key;
+        });
+        if(count($foundElements) === 0) return $this;
+        $key=key($foundElements);
+        unset($this->data[$key]);
         return $this;
     }
 
