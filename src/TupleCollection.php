@@ -209,6 +209,9 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    /**
+     * @inheritDoc
+     */
     public function removeAllByKey(mixed $key): CollectionInterface
     {
         $foundElements = array_filter($this->data,function($item) use ($key){
@@ -222,6 +225,9 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    /**
+     * @inheritDoc
+     */
     public function removeFirstByValue(mixed $value): CollectionInterface
     {
         $foundElements = array_filter($this->data,function($item) use ($value){
@@ -233,6 +239,9 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    /**
+     * @inheritDoc
+     */
     public function removeAllByValue(mixed $value): CollectionInterface
     {
         $foundElements = array_filter($this->data,function($item) use ($value){
