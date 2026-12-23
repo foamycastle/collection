@@ -59,7 +59,7 @@ class TupleCollection extends AbstractCollection
     {
         reset($this->data);
         do {
-            yield current($this->data);
+            yield from $this->data;
         } while (next($this->data) !== false);
     }
 
