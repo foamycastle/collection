@@ -311,4 +311,17 @@ class TupleCollection extends AbstractCollection
         ) ?: [null,null];
     }
 
+    /**
+     * @inheritDoc
+     */
+    public function findWhere(callable $callback): static
+    {
+        return new TupleCollection(
+            array_values(
+                array_filter($this->data,$callback, ARRAY_FILTER_USE_BOTH)
+            )
+        );
+    }
+
+
 }
