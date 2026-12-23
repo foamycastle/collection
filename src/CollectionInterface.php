@@ -119,7 +119,9 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
 
     /**
      * Find items in a collection by the result of a callable
-     * @param callable $callback The callable takes two arguments: the first argument is the value of the internal array and the second being the corresponding key.
+     * @param callable $callback The callable takes two arguments: the first argument is the value
+     * of the internal array and the second being the corresponding key. The callback must return a
+     * bool of true when a match is found and false when a negative match is found.
      * @return $this
      */
     public function findWhere(callable $callback):static;
