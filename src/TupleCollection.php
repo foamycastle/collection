@@ -137,7 +137,9 @@ class TupleCollection extends AbstractCollection
         $valueElements = array_column($this->data, 1);
 
         //search for both the key and value
-        $foundElement = in_array($key, $keyElements, true) || in_array($value, $valueElements, true);
+        $foundElement =
+            in_array($key, $keyElements, true) || in_array($value, $valueElements, true) ||
+            in_array($key, $valueElements, true) || in_array($value, $keyElements, true);
 
         if($foundElement === false){
             $this->add($key,$value);
