@@ -75,7 +75,7 @@ final readonly class Comparator implements ComparatorInterface
     public function isTuple(): bool
     {
         if(!is_array($this->test)) return false;
-        return count($this->test) == 2;
+        return count($this->test)==2 && array_is_list($this->test);
     }
 
     public function matchType(): bool
