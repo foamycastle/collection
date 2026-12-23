@@ -43,4 +43,21 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
      * @return self
      */
     public function addUniqueByKey(mixed $key, mixed $value):self;
+
+    /**
+     * Add an item to the collection only if the value is unique
+     * @param mixed $key
+     * @param mixed $value
+     * @return self
+     */
+    public function addUniqueByValue(mixed $key, mixed $value):self;
+
+    /**
+     * Remove the first item that matches with the given key
+     * @param mixed $key
+     * @return self
+     */
+    public function removeFirstByKey(mixed $key):self;
+
+    public function removeAllByKey(mixed $key):self;
 }

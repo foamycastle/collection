@@ -52,6 +52,7 @@ class TupleCollection extends AbstractCollection
      */
     public function getIterator(): Generator
     {
+        reset($this->data);
         do {
             yield current($this->data);
         } while (next($this->data) !== false);
@@ -155,5 +156,47 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    public function addUniqueByValue(mixed $key, mixed $value): CollectionInterface
+    {
+        //extract all values for search
+        $values = array_column($this->data, 1);
+
+        //test if the value is found
+        $foundElement = in_array($value, $values, true);
+
+        if($foundElement === false){
+            $this->add($key,$value);
+        }
+        return $this;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function removeFirstByKey(mixed $key): CollectionInterface
+    {
+        //extract all keys for search
+        $keys = array_column($this->data, 0);
+        //search for the given key in the array
+        $foundElement = array_search($key, $keys, true);
+
+        if($foundElement === false) return $this;
+
+        unset($this->data[$foundElement]);
+        return $this;
+    }
+
+    public function removeAllByKey(mixed $key): CollectionInterface
+    {
+        $foundElements = array_filter($this->data,function($item) use ($key){
+            return $item[0] === $key;
+        });
+
+        foreach ($foundElements as $key=>$matchingElement) {
+            unset($this->data[$key]);
+        }
+
+        return $this;
+    }
 
 }

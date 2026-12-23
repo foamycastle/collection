@@ -148,21 +148,59 @@ class CollectionTest extends TestCase
     public function testTupleAddUniqueByKey()
     {
         $collection = new TupleCollection();
-        $collection->addUnique('first','first element');
-        $collection->addUnique('second','second element');
-        $collection->addUnique('third','third element');
+        $collection->addUniqueByKey('first','first element');
+        $collection->addUniqueByKey('second','second element');
+        $collection->addUniqueByKey('third','third element');
         $this->assertCount(3, $collection);
-        $collection->addUnique('third','third element');
+        $collection->addUniqueByKey('third','third element');
         $this->assertCount(3, $collection);
     }
 
     public function testTupleAddUniqueByKeyArray()
     {
         $collection = new TupleCollection();
-        $collection->addUnique(['1,2,3'],'first element');
-        $collection->addUnique(['1,2,3,4'],'second element');
-        $collection->addUnique(['1,2,3,4'],'third element');
+        $collection->addUniqueByKey(['1,2,3'],'first element');
+        $collection->addUniqueByKey(['1,2,3,4'],'second element');
+        $collection->addUniqueByKey(['1,2,3,4'],'third element');
         $this->assertCount(2, $collection);
     }
 
+    public function testTupleAddUniqueByValue()
+    {
+        $collection = new TupleCollection();
+        $collection->addUniqueByValue('first','first element');
+        $collection->addUniqueByValue('second','second element');
+        $collection->addUniqueByValue('third','third element');
+        $this->assertCount(3, $collection);
+        $collection->addUniqueByValue('third','third element');
+        $this->assertCount(3, $collection);
+    }
+
+    public function testTupleRemoveByKey()
+    {
+        $collection = new TupleCollection();
+        $collection->add('first','first element');
+        $collection->addUnique('second','second element');
+        $collection->addUniqueByKey('third','third element');
+        $collection->addUniqueByValue('fourth','fourth element');
+        $this->assertCount(4, $collection);
+        $collection->removeFirstByKey('second');
+        $this->assertCount(3, $collection);
+        $collection->removeFirstByKey('second');
+        $this->assertCount(3, $collection);
+    }
+
+    public function testTupleRemoveAllByKey()
+    {
+        $collection = new TupleCollection();
+        $collection->add('first','first element');
+        $collection->add('first','first element');
+        $collection->add('third','third element');
+        $collection->add('third','third element');
+        $this->assertCount(4, $collection);
+        $collection->removeAllByKey('third');
+        $this->assertCount(2, $collection);
+        $collection->removeAllByKey('first');
+        $this->assertCount(0, $collection);
+    }
 }
