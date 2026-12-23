@@ -276,7 +276,7 @@ class TupleCollection extends AbstractCollection
      */
     public function findAllByKey(mixed $key): static
     {
-        return new TupleCollection(
+        return new static(
             array_values(
                 array_filter($this->data,function($item) use ($key){
                     return $item[0] === $key;
@@ -290,7 +290,7 @@ class TupleCollection extends AbstractCollection
      */
     public function findAllByValue(mixed $value): static
     {
-        return new TupleCollection(
+        return new static(
             array_values(
                 array_filter($this->data,function($item) use ($value){
                     return $item[1] === $value;
@@ -332,11 +332,13 @@ class TupleCollection extends AbstractCollection
      */
     public function findWhere(callable $callback): static
     {
-        return new TupleCollection(
-            array_values(
-                array_filter($this->data,$callback, ARRAY_FILTER_USE_BOTH)
-            )
-        );
+        $newArray = [];
+        foreach ($this->data as $key=>$item) {
+            $result = $callback($item[1],$item[0]);
+            if($result !== true) continue;
+            $newArray[$key] = $item;
+        }
+        return $this;
     }
 
 
