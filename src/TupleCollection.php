@@ -262,11 +262,12 @@ class TupleCollection extends AbstractCollection
      */
     public function removeWhere(callable $callback): static
     {
-        return new TupleCollection(
-            array_values(
-                array_filter($this->data,$callback, ARRAY_FILTER_USE_BOTH)
-            )
-        );
+        foreach ($this->data as $key=>$item) {
+            $result = $callback($item[1],$item[0]);
+            if($result !== true) continue;
+            unset($this->data[$key]);
+        }
+        return $this;
     }
 
 
