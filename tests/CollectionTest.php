@@ -108,6 +108,13 @@ class CollectionTest extends TestCase
         unset($collection[-1]);
     }
 
+    public function testGetMissingOffset()
+    {
+        $collection = new TupleCollection();
+        $this->assertEquals(0, $collection->count());
+        $this->assertEquals([null,null], $collection[5]);
+    }
+
     public function testTupleAdd()
     {
         $collection = new TupleCollection();
