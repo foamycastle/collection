@@ -186,8 +186,12 @@ class CollectionTest extends TestCase
         $this->assertCount(4, $collection);
         $collection->removeFirstByKey('second');
         $this->assertCount(3, $collection);
-        $collection->removeFirstByKey('second');
-        $this->assertCount(3, $collection);
+        $collection->removeFirstByKey('third');
+        $this->assertCount(2, $collection);
+        $findFirst=$collection->findOneByKey('first');
+        $findFourth=$collection->findOneByKey('fourth');
+        $this->assertEquals(['first','first element'],$findFirst);
+        $this->assertEquals(['fourth','fourth element'],$findFourth);
     }
 
     public function testTupleRemoveAllByKey()
