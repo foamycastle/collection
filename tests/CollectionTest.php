@@ -217,4 +217,18 @@ class CollectionTest extends TestCase
         $collection->removeFirstByValue('third element');
         $this->assertCount(3, $collection);
     }
+
+    public function testTupleRemoveAllByValue()
+    {
+        $collection = new TupleCollection();
+        $collection->add('first','first element');
+        $collection->add('second','second element');
+        $collection->add('third','third element');
+        $collection->add('fourth','third element');
+        $this->assertCount(4, $collection);
+        $collection->removeAllByValue('third');
+        $this->assertCount(4, $collection);
+        $collection->removeAllByValue('third element');
+        $this->assertCount(2, $collection);
+    }
 }
