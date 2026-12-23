@@ -22,6 +22,11 @@ class TupleCollection extends AbstractCollection
         array $data = []
     )
     {
+        if(count($data)==0){
+            $this->data = [];
+            return;
+        }
+
         if(!array_is_list($data)) {
             throw new CollectionException('data array must be a list of tuples');
         }
