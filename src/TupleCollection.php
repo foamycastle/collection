@@ -332,11 +332,13 @@ class TupleCollection extends AbstractCollection
      */
     public function findWhere(callable $callback): static
     {
-        return new TupleCollection(
-            array_values(
-                array_filter($this->data,$callback, ARRAY_FILTER_USE_BOTH)
-            )
-        );
+        $newArray = [];
+        foreach ($this->data as $key=>$item) {
+            $result = $callback($item[1],$item[0]);
+            if($result !== true) continue;
+            $newArray[$key] = $item;
+        }
+        return $this;
     }
 
 
