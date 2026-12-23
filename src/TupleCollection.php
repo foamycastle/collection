@@ -215,4 +215,14 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    public function removeFirstByValue(mixed $value): CollectionInterface
+    {
+        $foundElements = array_filter($this->data,function($item) use ($value){
+            return $item[1] === $value;
+        });
+        if(count($foundElements) === 0) return $this;
+        $key=key($foundElements);
+        unset($this->data[$key]);
+        return $this;
+    }
 }
