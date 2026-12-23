@@ -86,6 +86,7 @@ class TupleCollection extends AbstractCollection
     public function offsetGet(mixed $offset): array
     {
         if(!is_int($offset) || $offset<0) return [null,null];
+        if(!isset($this->data[$offset])) return [null,null];
         return $this->data[$offset];
     }
 
