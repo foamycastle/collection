@@ -254,4 +254,61 @@ class TupleCollection extends AbstractCollection
         }
         return $this;
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function findAllByKey(mixed $key): static
+    {
+        return new TupleCollection(
+            array_values(
+                array_filter($this->data,function($item) use ($key){
+                    return $item[0] === $key;
+                })
+            )
+        );
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function findAllByValue(mixed $value): static
+    {
+        return new TupleCollection(
+            array_values(
+                array_filter($this->data,function($item) use ($value){
+                    return $item[1] === $value;
+                })
+            )
+        );
+    }
+
+    /**
+     * Return the first tuple whose first element (key) matches that of the given key
+     * @param mixed $key
+     * @return array{mixed,mixed}
+     */
+    public function findOneByKey(mixed $key): array
+    {
+        return current(
+            array_filter($this->data,function($item) use ($key){
+                return $item[0] === $key;
+            })
+        ) ?: [null,null];
+    }
+
+    /**
+     * Return the first tuple whose second element (value) matches that of the given value
+     * @param mixed $value
+     * @return array{mixed,mixed}
+     */
+    public function findOneByValue(mixed $value): array
+    {
+        return current(
+            array_filter($this->data,function($item) use ($value){
+                return $item[1] === $value;
+            })
+        ) ?: [null,null];
+    }
+
 }
