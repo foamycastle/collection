@@ -125,13 +125,11 @@ class TupleCollection extends AbstractCollection
     public function addUnique(mixed $key, mixed $value): CollectionInterface
     {
         //flatten the tuples into one long array to search
-        $elements = array_merge(
-            array_column($this->data, 0),
-            array_column($this->data, 1)
-        );
+        $keyElements = array_column($this->data, 0);
+        $valueElements = array_column($this->data, 1);
 
         //search for both the key and value
-        $foundElement = in_array($key, $elements, true) || in_array($value, $elements, true);
+        $foundElement = in_array($key, $keyElements, true) || in_array($value, $valueElements, true);
 
         if($foundElement === false){
             $this->add($key,$value);
