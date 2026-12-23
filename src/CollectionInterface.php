@@ -72,4 +72,11 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
      * @return self
      */
     public function removeFirstByValue(mixed $value):self;
+
+    /**
+     * Remove all items whose value matches that of the given value
+     * @param mixed $value
+     * @return self
+     */
+    public function removeAllByValue(mixed $value):self;
 }
