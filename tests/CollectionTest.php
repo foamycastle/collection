@@ -231,4 +231,83 @@ class CollectionTest extends TestCase
         $collection->removeAllByValue('third element');
         $this->assertCount(2, $collection);
     }
+    public function testTupleFindOneByValue()
+    {
+        $collection = new TupleCollection();
+        $collection->add('first','first element');
+        $collection->add('second','second element');
+        $collection->add('third','third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+
+        $return = $collection->findOneByValue('third');
+        $this->assertIsArray($return);
+        $this->assertEquals([null,null],$return);
+
+        $return = $collection->findOneByValue('third element');
+        $this->assertIsArray($return);
+        $this->assertEquals(['third','third element'],$return);
+    }
+
+    public function testTupleFindOneByKey()
+    {
+        $collection = new TupleCollection();
+        $collection->add('first','first element');
+        $collection->add('second','second element');
+        $collection->add('third','third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+
+        $return = $collection->findOneByKey('fifth');
+        $this->assertIsArray($return);
+        $this->assertEquals([null,null],$return);
+
+        $return = $collection->findOneByKey('third');
+        $this->assertIsArray($return);
+        $this->assertEquals(['third','third element'],$return);
+    }
+
+    public function testTupleFindAllByValue()
+    {
+        $collection = new TupleCollection();
+        $collection->add('first','first element');
+        $collection->add('first','first element');
+        $collection->add('third','third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+
+        $result = $collection->findAllByValue('first element');
+        $this->assertCount(2, $result);
+    }
+    public function testTupleFindAllByKey()
+    {
+        $collection = new TupleCollection();
+        $collection->add('first','first element');
+        $collection->add('second','second element');
+        $collection->add('third','third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+
+        $result = $collection->findAllByKey('third element');
+        $this->assertCount(0, $result);
+
+        $result = $collection->findAllByKey('fourth');
+        $this->assertCount(1, $result);
+    }
+    public function testTupleFindWhere()
+    {
+        $collection = new TupleCollection();
+        $collection->add(1,'first element');
+        $collection->add('second','second element');
+        $collection->add(3,'third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+        $result = $collection->findWhere($this->findWhereCallable(...));
+        $this->assertCount(2, $result);
+    }
+
+    private function findWhereCallable(mixed $value, mixed $key):bool
+    {
+        return is_int($key) && is_int($value[0]) && is_string($value[1]);
+    }
 }

@@ -22,12 +22,17 @@ class TupleCollection extends AbstractCollection
         array $data = []
     )
     {
+        if(count($data)==0){
+            $this->data = [];
+            return;
+        }
+
         if(!array_is_list($data)) {
             throw new CollectionException('data array must be a list of tuples');
         }
 
         //filter data for elements that are not tuples.
-        $this->data = array_filter($data,fn($item) => is_array($item) && count($item) == 2);
+        $this->data = array_filter($data,fn($item) => is_array($item) && array_is_list($item) && count($item) == 2);
     }
 
     /**
@@ -204,6 +209,9 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    /**
+     * @inheritDoc
+     */
     public function removeAllByKey(mixed $key): CollectionInterface
     {
         $foundElements = array_filter($this->data,function($item) use ($key){
@@ -217,6 +225,9 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    /**
+     * @inheritDoc
+     */
     public function removeFirstByValue(mixed $value): CollectionInterface
     {
         $foundElements = array_filter($this->data,function($item) use ($value){
@@ -228,6 +239,9 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    /**
+     * @inheritDoc
+     */
     public function removeAllByValue(mixed $value): CollectionInterface
     {
         $foundElements = array_filter($this->data,function($item) use ($value){
@@ -240,4 +254,74 @@ class TupleCollection extends AbstractCollection
         }
         return $this;
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function findAllByKey(mixed $key): static
+    {
+        return new TupleCollection(
+            array_values(
+                array_filter($this->data,function($item) use ($key){
+                    return $item[0] === $key;
+                })
+            )
+        );
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function findAllByValue(mixed $value): static
+    {
+        return new TupleCollection(
+            array_values(
+                array_filter($this->data,function($item) use ($value){
+                    return $item[1] === $value;
+                })
+            )
+        );
+    }
+
+    /**
+     * Return the first tuple whose first element (key) matches that of the given key
+     * @param mixed $key
+     * @return array{mixed,mixed}
+     */
+    public function findOneByKey(mixed $key): array
+    {
+        return current(
+            array_filter($this->data,function($item) use ($key){
+                return $item[0] === $key;
+            })
+        ) ?: [null,null];
+    }
+
+    /**
+     * Return the first tuple whose second element (value) matches that of the given value
+     * @param mixed $value
+     * @return array{mixed,mixed}
+     */
+    public function findOneByValue(mixed $value): array
+    {
+        return current(
+            array_filter($this->data,function($item) use ($value){
+                return $item[1] === $value;
+            })
+        ) ?: [null,null];
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function findWhere(callable $callback): static
+    {
+        return new TupleCollection(
+            array_values(
+                array_filter($this->data,$callback, ARRAY_FILTER_USE_BOTH)
+            )
+        );
+    }
+
+
 }

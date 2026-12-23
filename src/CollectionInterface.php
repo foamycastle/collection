@@ -79,4 +79,39 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
      * @return self
      */
     public function removeAllByValue(mixed $value):self;
+
+    /**
+     * Find all items whose key matches that of the given key
+     * @param mixed $key
+     * @return $this
+     */
+    public function findAllByKey(mixed $key):static;
+
+    /**
+     * Find all items whose value matches that of the given value
+     * @param mixed $value
+     * @return $this
+     */
+    public function findAllByValue(mixed $value):static;
+
+    /**
+     * Find the first item whose key matches that of the given key
+     * @param mixed $key
+     * @return mixed
+     */
+    public function findOneByKey(mixed $key):mixed;
+
+    /**
+     * Find the first item whose value matches that of the given value
+     * @param mixed $value
+     * @return mixed
+     */
+    public function findOneByValue(mixed $value):mixed;
+
+    /**
+     * Find items in a collection by the result of a callable
+     * @param callable $callback The callable takes two arguments: the first argument is the value of the internal array and the second being the corresponding key.
+     * @return $this
+     */
+    public function findWhere(callable $callback):static;
 }
