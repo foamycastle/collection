@@ -38,9 +38,11 @@ class CollectionTest extends TestCase
     public function testClear()
     {
         $collection = new TupleCollection(self::basicGoodDataProvider());
+        $objectId=spl_object_id($collection);
         $this->assertCount(3, $collection);
-        $collection = $collection->clear();
+        $collection->clear();
         $this->assertCount(0, $collection);
+        $this->assertEquals($objectId, spl_object_id($collection));
     }
 
     public function test__constructThrowWhenArrayIsNotAList()
