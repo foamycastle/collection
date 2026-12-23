@@ -57,10 +57,7 @@ class TupleCollection extends AbstractCollection
      */
     public function getIterator(): Generator
     {
-        reset($this->data);
-        do {
-            yield from $this->data;
-        } while (next($this->data) !== false);
+        yield from $this->data;
     }
 
     /**
