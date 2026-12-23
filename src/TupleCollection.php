@@ -40,7 +40,8 @@ class TupleCollection extends AbstractCollection
      */
     public function clear(): CollectionInterface
     {
-        return new self();
+        $this->data = [];
+        return $this;
     }
 
     /**
