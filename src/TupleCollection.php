@@ -151,7 +151,7 @@ class TupleCollection extends AbstractCollection
             in_array($key, $valueElements, true) || in_array($value, $keyElements, true);
 
         if($foundElement === false){
-            $this->add($key,$value);
+            $this[]=[$key, $value];
         }
         return $this;
     }
@@ -173,7 +173,7 @@ class TupleCollection extends AbstractCollection
         $foundElement = in_array($key, $keys, true);
 
         if($foundElement === false){
-            $this->add($key,$value);
+            $this[]=[$key, $value];
         }
         return $this;
     }
@@ -192,7 +192,7 @@ class TupleCollection extends AbstractCollection
         $foundElement = in_array($value, $values, true);
 
         if($foundElement === false){
-            $this->add($key,$value);
+            $this[]=[$key, $value];
         }
         return $this;
     }
