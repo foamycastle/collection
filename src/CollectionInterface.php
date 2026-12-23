@@ -107,4 +107,11 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
      * @return mixed
      */
     public function findOneByValue(mixed $value):mixed;
+
+    /**
+     * Find items in a collection by the result of a callable
+     * @param callable $callback The callable takes two arguments: the first argument is the value of the internal array and the second being the corresponding key.
+     * @return $this
+     */
+    public function findWhere(callable $callback):static;
 }
