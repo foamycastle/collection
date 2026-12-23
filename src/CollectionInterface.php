@@ -65,4 +65,11 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
      * @return self
      */
     public function removeAllByKey(mixed $key):self;
+
+    /**
+     * Remove the first tuple whose second element (value) matches the given value
+     * @param mixed $value
+     * @return self
+     */
+    public function removeFirstByValue(mixed $value):self;
 }
