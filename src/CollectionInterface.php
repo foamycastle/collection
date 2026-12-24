@@ -29,6 +29,20 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
     public function add(mixed $key, mixed $value):self;
 
     /**
+     * Add many collection items.
+     * @param array $array
+     * @return self
+     */
+    public function addMany(array $array):self;
+
+    /**
+     * Merge the contents of one or many collection(s)
+     * @param CollectionInterface ...$collections
+     * @return self
+     */
+    public function addCollections(CollectionInterface ...$collections):self;
+
+    /**
      * Add an item to collection only if the key _AND_ value are unique. If the key _AND_ value are not unique, nothing is added.
      * @param mixed $key
      * @param mixed $value
