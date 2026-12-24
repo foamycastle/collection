@@ -44,7 +44,10 @@ class TupleCollectionTest extends TestCase
     public static function mapArrayProvider():array
     {
         return [
-
+            [1,'first element'],
+            [2,'second element'],
+            [3,'third element'],
+            [4,'fourth element'],
         ];
     }
 
