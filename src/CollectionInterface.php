@@ -125,4 +125,48 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
      * @return $this
      */
     public function findWhere(callable $callback):static;
+
+    /**
+     * Return the first item in the collection
+     * @return mixed
+     */
+    public function first():mixed;
+
+    /**
+     * Return the last item in the collection
+     * @return mixed
+     */
+    public function last():mixed;
+
+    /**
+     * Return all of the collection's keys
+     * @return array
+     */
+    public function keys():array;
+
+    /**
+     * Return all of the collection's values
+     * @return array
+     */
+    public function values():array;
+
+    /**
+     * Determine if the collection contains a certain key
+     * @param mixed $key
+     * @return bool
+     */
+    public function hasKey(mixed $key):bool;
+
+    /**
+     * Determine if the collection contains a certain value
+     * @param mixed $value
+     * @return bool
+     */
+    public function hasValue(mixed $value):bool;
+
+    /**
+     * Determine if the collection is empty
+     * @return bool
+     */
+    public function isEmpty():bool;
 }
