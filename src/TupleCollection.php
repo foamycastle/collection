@@ -32,7 +32,7 @@ class TupleCollection extends AbstractCollection
         }
 
         //filter data for elements that are not tuples.
-        $this->data = array_filter($data,fn($item) => is_array($item) && array_is_list($item) && count($item) == 2);
+        $this->data = array_values(array_filter($data,fn($item) => is_array($item) && array_is_list($item) && count($item) == 2));
     }
 
     /**
