@@ -345,5 +345,63 @@ class TupleCollection extends AbstractCollection
         return new static($newArray);
     }
 
+    /**
+     * @inheritDoc
+     */
+    public function first(): mixed
+    {
+        return reset($this->data);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function last(): mixed
+    {
+        return end($this->data);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function keys(): array
+    {
+        return array_column($this->data, 0);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function values(): array
+    {
+        return array_column($this->data, 1);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function hasKey(mixed $key): bool
+    {
+        $find = $this->findOneByKey($key);
+        return !($find === null);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function hasValue(mixed $value): bool
+    {
+        $find = $this->findOneByValue($value);
+        return !($find === null);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function isEmpty(): bool
+    {
+        return empty($this->data);
+    }
+
 
 }
