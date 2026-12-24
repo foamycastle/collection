@@ -213,4 +213,11 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
      * @return self
      */
     public function sortByValue(bool $ascending=true):self;
+
+    /**
+     * Apply a callback to each element of the collection
+     * @param callable $callback
+     * @return self
+     */
+    public function map(callable $callback):CollectionInterface;
 }
