@@ -127,6 +127,22 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
     public function findWhere(callable $callback):static;
 
     /**
+     * Replace the value of the item located first in the internal array.
+     * @param mixed $key
+     * @param mixed $value
+     * @return $this The same collection with the value first value changed
+     */
+    public function replaceFirstValueByKey(mixed $key, mixed $value):static;
+
+    /**
+     * Replace all of the values with `$value` that are paired with `$key`
+     * @param mixed $key
+     * @param mixed $value
+     * @return $this The same collection will all values changed that are paired with `$key`
+     */
+    public function replaceAllValuesByKey(mixed $key, mixed $value):static;
+
+    /**
      * Return the first item in the collection
      * @return mixed
      */
