@@ -343,6 +343,6 @@ class CollectionTest extends TestCase
 
     private function findWhereCallable(mixed $value, mixed $key):bool
     {
-        return is_int($key) && is_int($value[0]) && is_string($value[1]);
+        return is_int($key) && is_string($value);
     }
 }
