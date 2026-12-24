@@ -97,7 +97,7 @@ class TupleCollection extends AbstractCollection
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
-        if(!$this->isTuple($value)()){
+        if(!$this->isTuple($value)){
             throw new CollectionException('value must be a tuple');
         }
         if($offset===null)
