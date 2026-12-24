@@ -102,11 +102,7 @@ class CollectionTest extends TestCase
     public function testOffsetIsNegative()
     {
         $collection = new TupleCollection();
-        $this->assertIsArray($collection[-1]);
-        $this->assertCount(2, $collection[-1]);
-        [$null1, $null2] = $collection[-1];
-        $this->assertNull($null1);
-        $this->assertNull($null2);
+        $this->assertNull($collection[-1]);
         $this->expectException(CollectionException::class);
         $collection[-1] = ['not a'=>'tuple'];
     }
@@ -123,7 +119,7 @@ class CollectionTest extends TestCase
     {
         $collection = new TupleCollection();
         $this->assertEquals(0, $collection->count());
-        $this->assertEquals([null,null], $collection[5]);
+        $this->assertNull($collection[5]);
     }
 
     public function testTupleAdd()
@@ -264,7 +260,7 @@ class CollectionTest extends TestCase
         $this->assertCount(4, $collection);
         $collection->removeWhere(fn($value,$key)=>str_contains($value,'third'));
         $this->assertCount(3, $collection);
-        $this->assertEquals([null,null], $collection[2]);
+        $this->assertNull($collection[2]);
     }
     public function testTupleFindOneByValue()
     {
