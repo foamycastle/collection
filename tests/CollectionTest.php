@@ -66,7 +66,7 @@ class CollectionTest extends TestCase
     public function testOffsetGet()
     {
         $collection = new TupleCollection(self::basicGoodDataProvider());
-        $comparator = new Comparator($collection[0])->isTuple();
+        $comparator = self::isTuple($collection[0]);
         $this->assertTrue($comparator);
     }
 
