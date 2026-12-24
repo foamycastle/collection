@@ -341,6 +341,28 @@ class TupleCollection extends AbstractCollection
         return new static($newArray);
     }
 
+    public function replaceFirstValueByKey(mixed $key, mixed $value): static
+    {
+        foreach ($this as $Tkey=>$item) {
+            if($item[0] === $key) {
+                $this->data[$Tkey]=[$key, $value];
+                return $this;
+            }
+        }
+        return $this;
+    }
+
+    public function replaceAllValuesByKey(mixed $key, mixed $value): static
+    {
+        foreach ($this as $Tkey=>$item) {
+            if($item[0] === $key) {
+                $this->data[$Tkey]=[$key, $value];
+            }
+        }
+        return $this;
+    }
+
+
     /**
      * @inheritDoc
      */
