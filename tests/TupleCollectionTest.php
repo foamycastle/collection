@@ -15,7 +15,7 @@ use Foamycastle\Collection\Comparator;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
-class CollectionTest extends TestCase
+class TupleCollectionTest extends TestCase
 {
 
 
