@@ -607,6 +607,12 @@ class TupleCollectionTest extends TestCase
 
     public function testTupleMap()
     {
-
+        $collection = new TupleCollection(self::mapArrayProvider());
+        $result = $collection->map(function($element) {
+            return [$element[0]*2,strtoUpper($element[1])];
+        });
+        $this->assertCount(4, $result);
+        $this->assertEquals('FIRST ELEMENT',$result->first()[1]);
+        $this->assertEquals(2,$result->first()[0]);
     }
 }
