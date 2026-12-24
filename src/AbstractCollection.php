@@ -14,10 +14,6 @@ use Generator;
 
 abstract class AbstractCollection implements CollectionInterface
 {
-    protected ComparatorInterface $comparator;
     protected array $data;
-
-
-
 
 }
