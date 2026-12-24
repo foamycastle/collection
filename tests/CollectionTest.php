@@ -438,13 +438,14 @@ class CollectionTest extends TestCase
         $collection = new TupleCollection();
         $collection->add('first','first element');
         $collection->add('second','second element');
+        $collection->add('second','second element');
         $collection->add('third','third element');
         $collection->add('fourth','fourth element');
-        $this->assertCount(4, $collection);
+        $this->assertCount(5, $collection);
         $result = $collection->replaceFirstValueByKey('second','second amendment');
         $this->assertEquals('second amendment',$result[1][1]);
-        $this->assertEquals('third element',$result[2][1]);
-        $this->assertCount(4, $collection);
+        $this->assertEquals('second element',$result[2][1]);
+        $this->assertCount(5, $collection);
     }
     public function testReplaceAllValuesByKey()
     {
