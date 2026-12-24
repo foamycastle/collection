@@ -310,11 +310,9 @@ class TupleCollection extends AbstractCollection
      */
     public function findOneByKey(mixed $key): array|null
     {
-        return current(
-            array_filter($this->data,function($item) use ($key){
-                return $item[0] === $key;
-            })
-        ) ?: null;
+        return array_find($this->data,function($item) use ($key){
+            return $item[0] === $key;
+        });
     }
 
     /**
