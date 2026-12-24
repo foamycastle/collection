@@ -342,7 +342,7 @@ class TupleCollection extends AbstractCollection
             if($result !== true) continue;
             $newArray[] = $item;
         }
-        return $this;
+        return new static($newArray);
     }
 
 
