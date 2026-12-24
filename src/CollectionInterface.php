@@ -212,5 +212,5 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
      * @param bool $ascending
      * @return self
      */
-    public function soryBtValue(bool $ascending=true):self;
+    public function sortByValue(bool $ascending=true):self;
 }
