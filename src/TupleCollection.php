@@ -340,7 +340,7 @@ class TupleCollection extends AbstractCollection
         foreach ($this->data as $key=>$item) {
             $result = $callback($item[1],$item[0]);
             if($result !== true) continue;
-            $newArray[$key] = $item;
+            $newArray[] = $item;
         }
         return $this;
     }
