@@ -19,6 +19,10 @@ class CollectionTest extends TestCase
 {
 
 
+    public static function isTuple(mixed $tuple): bool
+    {
+        return is_array($tuple) && count($tuple)==2 && array_is_list($tuple);
+    }
     public static function basicGoodDataProvider():array
     {
         return [
