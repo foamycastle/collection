@@ -199,4 +199,18 @@ interface CollectionInterface extends \IteratorAggregate, \ArrayAccess, \Countab
      * @return bool
      */
     public function isEmpty():bool;
+
+    /**
+     * Sort the collection by the item's key
+     * @param bool $ascending
+     * @return self
+     */
+    public function sortByKey(bool $ascending=true):self;
+
+    /**
+     * Sort the collection by the item's value
+     * @param bool $ascending
+     * @return self
+     */
+    public function sortByValue(bool $ascending=true):self;
 }
