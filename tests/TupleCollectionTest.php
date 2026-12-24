@@ -9,11 +9,13 @@
 
 namespace Foamycastle\Utilities\tests;
 
+use Foamycastle\Collection\AggregateDataProvider;
 use Foamycastle\Collection\TupleCollection;
 use Foamycastle\Collection\CollectionException;
 use Foamycastle\Collection\Comparator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 use stdClass;
 
 class TupleCollectionTest extends TestCase
@@ -24,6 +26,8 @@ class TupleCollectionTest extends TestCase
     {
         return is_array($tuple) && count($tuple)==2 && array_is_list($tuple);
     }
+
+    #[AggregateDataProvider]
     public static function basicGoodDataProvider():array
     {
         return [
@@ -37,6 +41,14 @@ class TupleCollectionTest extends TestCase
         ];
     }
 
+    public static function mapArrayProvider():array
+    {
+        return [
+
+        ];
+    }
+
+    #[AggregateDataProvider]
     public static function nonTupleDataProvider():array
     {
         return [
@@ -54,6 +66,7 @@ class TupleCollectionTest extends TestCase
         ];
     }
 
+    #[AggregateDataProvider]
     public static function goodCollectionDataProviderArray():array
     {
         return [
@@ -79,14 +92,19 @@ class TupleCollectionTest extends TestCase
     public static function aggregateDataProvider():\Generator
     {
         /** @var array $dataProviderList */
-        $dataProviderList=[
-            [self::class,'basicGoodDataProvider'],
-            [self::class,'goodCollectionDataProviderArray'],
-            [self::class,'nonTupleDataProvider'],
-        ];
+        $dataProviderList=[];
+        $staticMethods=
+            new ReflectionClass(self::class)
+                ->getMethods(\ReflectionMethod::IS_STATIC);
+
+        foreach ($staticMethods as $method) {
+            if(count($method->getAttributes(AggregateDataProvider::class))==1){
+                $dataProviderList[]=$method;
+            }
+        }
 
         foreach($dataProviderList as $dataProvider){
-            yield $dataProvider();
+            yield $dataProvider->invoke(null);
         }
     }
 
@@ -587,4 +605,8 @@ class TupleCollectionTest extends TestCase
         $this->assertEquals('second element',$collection[1][1]);
     }
 
+    public function testTupleMap()
+    {
+
+    }
 }
