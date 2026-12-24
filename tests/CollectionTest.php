@@ -276,8 +276,7 @@ class CollectionTest extends TestCase
         $this->assertCount(4, $collection);
 
         $return = $collection->findOneByValue('third');
-        $this->assertIsArray($return);
-        $this->assertEquals([null,null],$return);
+        $this->assertNull($return);
 
         $return = $collection->findOneByValue('third element');
         $this->assertIsArray($return);
@@ -294,8 +293,7 @@ class CollectionTest extends TestCase
         $this->assertCount(4, $collection);
 
         $return = $collection->findOneByKey('fifth');
-        $this->assertIsArray($return);
-        $this->assertEquals([null,null],$return);
+        $this->assertNull($return);
 
         $return = $collection->findOneByKey('third');
         $this->assertIsArray($return);
