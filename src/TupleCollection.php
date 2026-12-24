@@ -350,7 +350,7 @@ class TupleCollection extends AbstractCollection
      */
     public function first(): mixed
     {
-        return reset($this->data);
+        return reset($this->data) ?: null;
     }
 
     /**
@@ -358,7 +358,7 @@ class TupleCollection extends AbstractCollection
      */
     public function last(): mixed
     {
-        return end($this->data);
+        return end($this->data) ?: null;
     }
 
     /**
