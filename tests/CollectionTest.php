@@ -345,4 +345,95 @@ class CollectionTest extends TestCase
     {
         return is_int($key) && is_string($value);
     }
+
+    public function testKeys()
+    {
+        $collection = new TupleCollection();
+        $collection->add(1,'first element');
+        $collection->add('second','second element');
+        $collection->add(3,'third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+        $keys = $collection->findWhere($this->findWhereCallable(...))->keys();
+        $this->assertIsArray($keys);
+        $this->assertEquals([1,3],$keys);
+    }
+
+    public function testValues()
+    {
+        $collection = new TupleCollection();
+        $collection->add(1,'first element');
+        $collection->add('second','second element');
+        $collection->add(3,'third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+        $values = $collection->findWhere($this->findWhereCallable(...))->values();
+        $this->assertIsArray($values);
+        $this->assertEquals(['first element','third element'],$values);
+    }
+
+    public function testFirst()
+    {
+        $collection = new TupleCollection();
+        $collection->add(1,'first element');
+        $collection->add('second','second element');
+        $collection->add(3,'third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+        $first = $collection->findWhere($this->findWhereCallable(...))->first();
+        $this->assertIsArray($first);
+        $this->assertEquals([1,'first element'],$first);
+    }
+
+    public function testLast()
+    {
+        $collection = new TupleCollection();
+        $collection->add(1,'first element');
+        $collection->add('second','second element');
+        $collection->add(3,'third element');
+        $collection->add('fourth','fourth element');
+        $last = $collection->last();
+        $this->assertIsArray($last);
+        $this->assertEquals(['fourth','fourth element'],$last);
+    }
+
+    public function testIsEmpty()
+    {
+        $collection = new TupleCollection();
+        $this->assertTrue($collection->isEmpty());
+        $collection->add('first','first element');
+        $collection->add('second','second element');
+        $collection->add('third','third element');
+        $collection->add('fourth','fourth element');
+        $newCollection = $collection->findWhere(function($value,$key){
+            return !str_contains($value,'element');
+        });
+        $this->assertTrue($newCollection->isEmpty());
+    }
+
+    public function testHasKey()
+    {
+        $collection = new TupleCollection();
+        $collection->add('first','first element');
+        $collection->add('second','second element');
+        $collection->add('third','third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+        $hasKey = $collection->hasKey('second');
+        $this->assertTrue($hasKey);
+    }
+
+    public function testHasValue()
+    {
+        $collection = new TupleCollection();
+        $collection->add('first','first element');
+        $collection->add('second','second element');
+        $collection->add('third','third element');
+        $collection->add('fourth','fourth element');
+        $this->assertCount(4, $collection);
+        $hasValue = $collection->hasValue('third element');
+        $this->assertTrue($hasValue);
+    }
+
+
 }
