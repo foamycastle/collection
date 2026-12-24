@@ -447,6 +447,9 @@ class TupleCollection extends AbstractCollection
         return empty($this->data);
     }
 
+    /**
+     * @inheritDoc
+     */
     public function sortByKey(bool $ascending = true): self
     {
         usort($this->data,fn($a,$b)=>$ascending
@@ -456,6 +459,9 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    /**
+     * @inheritDoc
+     */
     public function sortByValue(bool $ascending = true): self
     {
         usort($this->data,fn($a,$b)=>$ascending
