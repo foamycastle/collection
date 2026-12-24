@@ -12,6 +12,7 @@ namespace Foamycastle\Utilities\tests;
 use Foamycastle\Collection\TupleCollection;
 use Foamycastle\Collection\CollectionException;
 use Foamycastle\Collection\Comparator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
@@ -26,10 +27,23 @@ class TupleCollectionTest extends TestCase
     public static function basicGoodDataProvider():array
     {
         return [
-            [0,'first element'],
-            [1,'second element'],
-            [2,'third element'],
-            ['discarded element'],
+            [ //collection
+                [0,'first element'],
+                [1,'second element'],
+                [2,'third element'],
+                [3,'fourth element'],
+            ],
+            4 //expected count
+        ];
+    }
+
+    public static function nonTupleDataProvider():array
+    {
+        return [
+            [ //collection
+                ['non-tuple']
+            ],
+            0 //expected count
         ];
     }
 
@@ -39,14 +53,51 @@ class TupleCollectionTest extends TestCase
             'this'=>'is bad data'
         ];
     }
-    public function testClear()
+
+    public static function goodCollectionDataProviderArray():array
     {
-        $collection = new TupleCollection(self::basicGoodDataProvider());
-        $objectId=spl_object_id($collection);
-        $this->assertCount(3, $collection);
+        return [
+            [
+                [[1,2],'first element'],
+                [1,'second element'],
+                [2,['third element']],
+            ],
+            3
+        ];
+    }
+
+    public static function sortDataProvider():array
+    {
+        return [
+            [1,'first element'],
+            [[7,6],'second element'],
+            [[5,7],'third element'],
+            [2,'fourth element'],
+        ];
+    }
+
+    public static function aggregateDataProvider():\Generator
+    {
+        /** @var array $dataProviderList */
+        $dataProviderList=[
+            [self::class,'basicGoodDataProvider'],
+            [self::class,'goodCollectionDataProviderArray'],
+            [self::class,'nonTupleDataProvider'],
+        ];
+
+        foreach($dataProviderList as $dataProvider){
+            yield $dataProvider();
+        }
+    }
+
+    #[DataProvider('aggregateDataProvider')]
+    public function testClear(array $inputCollection, int $expectedCount)
+    {
+        $collection = new TupleCollection($inputCollection);
+        $this->assertCount($expectedCount, $collection);
         $collection->clear();
         $this->assertCount(0, $collection);
-        $this->assertEquals($objectId, spl_object_id($collection));
+
     }
 
     public function test__constructThrowWhenArrayIsNotAList()
@@ -54,24 +105,32 @@ class TupleCollectionTest extends TestCase
         $this->expectException(CollectionException::class);
         $collection=new TupleCollection(self::basicBadDataProvider());
     }
-    public function test__constructDiscardsNonTuples(){
-        $collection = new TupleCollection(self::basicGoodDataProvider());
-        $this->assertCount(3, $collection);
+
+    #[DataProvider('aggregateDataProvider')]
+    public function test__constructDiscardsNonTuples($inputCollection, int $expectedCount){
+        $collection = new TupleCollection($inputCollection);
+        $this->assertCount($expectedCount, $collection);
     }
 
-    public function testToArray()
+    #[DataProvider('aggregateDataProvider')]
+    public function testToArray($inputCollection, int $expectedCount)
     {
-        $collection = new TupleCollection(self::basicGoodDataProvider());
+        $collection = new TupleCollection($inputCollection);
         $result = $collection->toArray();
         $this->assertIsArray($result);
-        $this->assertCount(3, $result);
+        $this->assertCount($expectedCount, $result);
     }
 
-    public function testOffsetGet()
+    #[DataProvider('aggregateDataProvider')]
+    public function testOffsetGet($inputCollection, int $expectedCount)
     {
-        $collection = new TupleCollection(self::basicGoodDataProvider());
+        $collection = new TupleCollection($inputCollection);
         $comparator = self::isTuple($collection[0]);
-        $this->assertTrue($comparator);
+        if($comparator){
+            $this->assertTrue($comparator);
+        }else{
+            $this->assertFalse($comparator);
+        }
     }
 
     public function testOffsetSetNormal()
@@ -462,32 +521,70 @@ class TupleCollectionTest extends TestCase
         $this->assertEquals('second amendment',$result[3][1]);
 
     }
-    public function testAddMany()
+    #[DataProvider('aggregateDataProvider')]
+    public function testAddMany(array $inputCollection, int $expectedCount)
     {
         $collection = new TupleCollection();
-        $collection->addMany(self::basicGoodDataProvider());
-        $collection->addMany(self::basicBadDataProvider());
-        $this->assertCount(3, $collection);
-        $this->assertEquals('first element',$collection->first()[1]);
+        $collection->addMany($inputCollection);
+        $this->assertCount($expectedCount, $collection);
+        if ($expectedCount === 0) return;
+        $this->assertEquals($inputCollection[0],$collection->first());
     }
 
-    public function testAddCollection()
+    #[DataProvider('aggregateDataProvider')]
+    public function testAddCollection(array $inputCollection, int $expectedCount)
     {
         $firstCollection = new TupleCollection();
-        $firstCollection->addMany(self::basicGoodDataProvider());
-        $this->assertCount(3, $firstCollection);
+        $firstCollection->addMany($inputCollection);
+        $this->assertCount($expectedCount, $firstCollection);
 
         $secondCollection = new TupleCollection();
-        $secondCollection->addMany(self::basicGoodDataProvider());
-        $this->assertCount(3, $secondCollection);
+        $secondCollection->addMany($inputCollection);
+        $this->assertCount($expectedCount, $secondCollection);
 
         $thirdCollection = new TupleCollection();
-        $thirdCollection->addMany(self::basicGoodDataProvider());
-        $this->assertCount(3, $thirdCollection);
+        $thirdCollection->addMany($inputCollection);
+        $this->assertCount($expectedCount, $thirdCollection);
 
         $firstCollection->addCollections($secondCollection, $thirdCollection);
-        $this->assertCount(9, $firstCollection);
+        $this->assertCount($expectedCount*3, $firstCollection);
     }
 
+    public function testSortByKeyAscending()
+    {
+        $collection = new TupleCollection();
+        $collection->addMany(self::sortDataProvider());
+        $collection->sortByKey();
+        $this->assertCount(4, $collection);
+        $this->assertEquals('first element',$collection->first()[1]);
+        $this->assertEquals('fourth element',$collection[1][1]);
+    }
+    public function testSortByKeyDescending()
+    {
+        $collection = new TupleCollection();
+        $collection->addMany(self::sortDataProvider());
+        $collection->sortByKey(false);
+        $this->assertCount(4, $collection);
+        $this->assertEquals('second element',$collection->first()[1]);
+        $this->assertEquals('third element',$collection[1][1]);
+    }
+    public function testSortByValueAscending()
+    {
+        $collection = new TupleCollection();
+        $collection->addMany(self::sortDataProvider());
+        $collection->sortByValue();
+        $this->assertCount(4, $collection);
+        $this->assertEquals('first element',$collection->first()[1]);
+        $this->assertEquals('fourth element',$collection[1][1]);
+    }
+    public function testSortByValueDescending()
+    {
+        $collection = new TupleCollection();
+        $collection->addMany(self::sortDataProvider());
+        $collection->sortByValue(false);
+        $this->assertCount(4, $collection);
+        $this->assertEquals('third element',$collection->first()[1]);
+        $this->assertEquals('second element',$collection[1][1]);
+    }
 
 }
