@@ -471,5 +471,15 @@ class TupleCollection extends AbstractCollection
         return $this;
     }
 
+    /**
+     * @inheritDoc
+     * @throws CollectionException
+     */
+    public function map(callable $callback, ...$arrays):CollectionInterface
+    {
+        return new static(
+            array_map($callback,$this->data,...$arrays)
+        );
+    }
 
 }
