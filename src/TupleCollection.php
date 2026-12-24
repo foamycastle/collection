@@ -447,5 +447,23 @@ class TupleCollection extends AbstractCollection
         return empty($this->data);
     }
 
+    public function sortByKey(bool $ascending = true): self
+    {
+        usort($this->data,fn($a,$b)=>$ascending
+            ? $b[0] <=> $a[0]
+            : $a[0] <=> $b[0]
+        );
+        return $this;
+    }
+
+    public function soryBtValue(bool $ascending = true): self
+    {
+        usort($this->data,fn($a,$b)=>$ascending
+            ? $b[1] <=> $a[1]
+            : $a[1] <=> $b[1]
+        );
+        return $this;
+    }
+
 
 }
