@@ -306,29 +306,29 @@ class TupleCollection extends AbstractCollection
     /**
      * Return the first tuple whose first element (key) matches that of the given key
      * @param mixed $key
-     * @return array{mixed,mixed}
+     * @return array|null
      */
-    public function findOneByKey(mixed $key): array
+    public function findOneByKey(mixed $key): array|null
     {
         return current(
             array_filter($this->data,function($item) use ($key){
                 return $item[0] === $key;
             })
-        ) ?: [null,null];
+        ) ?: null;
     }
 
     /**
      * Return the first tuple whose second element (value) matches that of the given value
      * @param mixed $value
-     * @return array{mixed,mixed}
+     * @return array|null
      */
-    public function findOneByValue(mixed $value): array
+    public function findOneByValue(mixed $value): array|null
     {
         return current(
             array_filter($this->data,function($item) use ($value){
                 return $item[1] === $value;
             })
-        ) ?: [null,null];
+        ) ?: null;
     }
 
     /**
