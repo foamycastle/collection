@@ -462,5 +462,32 @@ class CollectionTest extends TestCase
         $this->assertEquals('second amendment',$result[3][1]);
 
     }
+    public function testAddMany()
+    {
+        $collection = new TupleCollection();
+        $collection->addMany(self::basicGoodDataProvider());
+        $collection->addMany(self::basicBadDataProvider());
+        $this->assertCount(3, $collection);
+        $this->assertEquals('first element',$collection->first()[1]);
+    }
+
+    public function testAddCollection()
+    {
+        $firstCollection = new TupleCollection();
+        $firstCollection->addMany(self::basicGoodDataProvider());
+        $this->assertCount(3, $firstCollection);
+
+        $secondCollection = new TupleCollection();
+        $secondCollection->addMany(self::basicGoodDataProvider());
+        $this->assertCount(3, $secondCollection);
+
+        $thirdCollection = new TupleCollection();
+        $thirdCollection->addMany(self::basicGoodDataProvider());
+        $this->assertCount(3, $thirdCollection);
+
+        $firstCollection->addCollections($secondCollection, $thirdCollection);
+        $this->assertCount(9, $firstCollection);
+    }
+
 
 }

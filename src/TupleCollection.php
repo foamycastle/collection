@@ -136,6 +136,32 @@ class TupleCollection extends AbstractCollection
     }
 
     /**
+     * Add many tuples to the collection. Non-tuple items are ignored.
+     * @param array $array
+     * @return CollectionInterface
+     */
+    public function addMany(array $array): CollectionInterface
+    {
+        foreach($array as $item){
+            if(!$this->isTuple($item)) continue;
+            $this->add($item);
+        }
+        return $this;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function addCollections(CollectionInterface ...$collections): CollectionInterface
+    {
+        foreach($collections as $collection){
+            $this->addMany($collection->toArray());
+        }
+        return $this;
+    }
+
+
+    /**
      * @inheritDoc
      */
     public function addUnique(mixed $key, mixed $value=null): CollectionInterface
