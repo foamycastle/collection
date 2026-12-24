@@ -473,13 +473,21 @@ class TupleCollection extends AbstractCollection
 
     /**
      * @inheritDoc
+     * @param callable $callback The callback that is applied to each tuple in the collection. **This callback must return a tuple**.
      * @throws CollectionException
      */
-    public function map(callable $callback, ...$arrays):CollectionInterface
+    public function map(callable $callback):CollectionInterface
     {
-        return new static(
-            array_map($callback,$this->data,...$arrays)
-        );
+        $mappedArray = [];
+        foreach ($this->toArray() as $key=>$item) {
+
+            $result = call_user_func($callback,$item[1],$item[0]);
+            if(!self::isTuple($result)){
+                throw new CollectionException("the map callback must return a tuple");
+            }
+            $mappedArray[] = $result;
+        }
+        return new static($mappedArray);
     }
 
 }
